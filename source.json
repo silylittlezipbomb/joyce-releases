@@ -1,8 +1,8 @@
 {
   "name": "GeoQuiz Repo",
   "identifier": "com.joyce.geoquiz.repo",
-  "sourceURL": "https://raw.githubusercontent.com/silylittlezipbomb/geoquiz-releases/main/source.json",
-  "iconURL": "https://raw.githubusercontent.com/silylittlezipbomb/geoquiz-releases/main/icon.png",
+  "sourceURL": "https://raw.githubusercontent.com/silylittlezipbomb/joyce-releases/main/source.json",
+  "iconURL": "https://raw.githubusercontent.com/silylittlezipbomb/joyce-releases/main/icon.png",
   "apps": [
     {
       "name": "GeoQuiz",
@@ -10,11 +10,11 @@
       "developerName": "silylittlezipbomb",
       "subtitle": "Personal dev builds",
       "localizedDescription": "Auto-built from GitHub Actions.",
-      "iconURL": "https://raw.githubusercontent.com/silylittlezipbomb/geoquiz-releases/main/icon.png",
+      "iconURL": "https://raw.githubusercontent.com/silylittlezipbomb/joyce-releases/main/icon.png",
       "version": "1.0.3",
       "versionDate": "2026-12-20T18:42:49Z",
       "versionDescription": "Build #3",
-      "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/latest/GeoQuiz-1.0.3.ipa",
+      "downloadURL": "https://github.com/silylittlezipbomb/joyce-releases/releases/download/latest/GeoQuiz-1.0.3.ipa",
       "size": 2044087,
       "versions": [
         {
@@ -22,7 +22,7 @@
           "buildVersion": "3",
           "date": "2026-12-20T18:42:49Z",
           "localizedDescription": "Build #3",
-          "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/latest/GeoQuiz-1.0.3.ipa",
+          "downloadURL": "https://github.com/silylittlezipbomb/joyce-releases/releases/download/latest/GeoQuiz-1.0.3.ipa",
           "size": 2044087,
           "minOSVersion": "17.0"
         }
@@ -37,7 +37,7 @@
       "version": "1.0.1",
       "versionDate": "2026-12-20T18:57:25Z",
       "versionDescription": "Build #1",
-      "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/wordhound-latest/WordHound-1.0.1.ipa",
+      "downloadURL": "https://github.com/silylittlezipbomb/joyce-releases/releases/download/wordhound-latest/WordHound-1.0.1.ipa",
       "size": 2002085,
       "versions": [
         {
@@ -45,12 +45,12 @@
           "buildVersion": "1",
           "date": "2026-12-20T18:57:25Z",
           "localizedDescription": "Build #1",
-          "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/wordhound-latest/WordHound-1.0.1.ipa",
+          "downloadURL": "https://github.com/silylittlezipbomb/joyce-releases/releases/download/wordhound-latest/WordHound-1.0.1.ipa",
           "size": 2002085,
           "minOSVersion": "17.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/silylittlezipbomb/geoquiz-releases/main/wordhound-icon.png"
+      "iconURL": "https://raw.githubusercontent.com/silylittlezipbomb/joyce-releases/main/wordhound-icon.png"
     }
   ]
 }
