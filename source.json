@@ -1,0 +1,30 @@
+{
+  "name": "GeoQuiz Repo",
+  "identifier": "com.joyce.geoquiz.repo",
+  "sourceURL": "https://raw.githubusercontent.com/silylittlezipbomb/geoquiz-releases/main/source.json",
+  "apps": [
+    {
+      "name": "GeoQuiz",
+      "bundleIdentifier": "com.joyce.geoquiz",
+      "developerName": "silylittlezipbomb",
+      "subtitle": "Personal dev builds",
+      "localizedDescription": "Auto-built from GitHub Actions.",
+      "version": "1.0.1",
+      "versionDate": "2026-12-20T18:08:37Z",
+      "versionDescription": "Build #1",
+      "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/latest/GeoQuiz-1.0.1.ipa",
+      "size": 1998116,
+      "versions": [
+        {
+          "version": "1.0.1",
+          "buildVersion": "1",
+          "date": "2026-12-20T18:08:37Z",
+          "localizedDescription": "Build #1",
+          "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/latest/GeoQuiz-1.0.1.ipa",
+          "size": 1998116,
+          "minOSVersion": "17.0"
+        }
+      ]
+    }
+  ]
+}
