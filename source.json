@@ -27,6 +27,30 @@
           "minOSVersion": "17.0"
         }
       ]
+    },
+    {
+      "name": "WordHound",
+      "bundleIdentifier": "com.joyce.wordhound",
+      "developerName": "silylittlezipbomb",
+      "subtitle": "Word hunt game",
+      "localizedDescription": "Auto-built from GitHub Actions.",
+      "version": "1.0.1",
+      "versionDate": "2026-12-20T18:57:25Z",
+      "versionDescription": "Build #1",
+      "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/wordhound-latest/WordHound-1.0.1.ipa",
+      "size": 2002085,
+      "versions": [
+        {
+          "version": "1.0.1",
+          "buildVersion": "1",
+          "date": "2026-12-20T18:57:25Z",
+          "localizedDescription": "Build #1",
+          "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/wordhound-latest/WordHound-1.0.1.ipa",
+          "size": 2002085,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "iconURL": "https://raw.githubusercontent.com/silylittlezipbomb/geoquiz-releases/main/wordhound-icon.png"
     }
   ]
 }
