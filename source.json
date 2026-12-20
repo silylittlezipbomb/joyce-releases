@@ -11,18 +11,18 @@
       "subtitle": "Personal dev builds",
       "localizedDescription": "Auto-built from GitHub Actions.",
       "iconURL": "https://raw.githubusercontent.com/silylittlezipbomb/geoquiz-releases/main/icon.png",
-      "version": "1.0.2",
-      "versionDate": "2026-12-20T18:19:37Z",
-      "versionDescription": "Build #2",
-      "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/latest/GeoQuiz-1.0.2.ipa",
+      "version": "1.0.3",
+      "versionDate": "2026-12-20T18:42:49Z",
+      "versionDescription": "Build #3",
+      "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/latest/GeoQuiz-1.0.3.ipa",
       "size": 2044087,
       "versions": [
         {
-          "version": "1.0.2",
-          "buildVersion": "2",
-          "date": "2026-12-20T18:19:37Z",
-          "localizedDescription": "Build #2",
-          "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/latest/GeoQuiz-1.0.2.ipa",
+          "version": "1.0.3",
+          "buildVersion": "3",
+          "date": "2026-12-20T18:42:49Z",
+          "localizedDescription": "Build #3",
+          "downloadURL": "https://github.com/silylittlezipbomb/geoquiz-releases/releases/download/latest/GeoQuiz-1.0.3.ipa",
           "size": 2044087,
           "minOSVersion": "17.0"
         }
