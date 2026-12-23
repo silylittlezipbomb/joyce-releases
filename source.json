@@ -51,6 +51,29 @@
         }
       ],
       "iconURL": "https://raw.githubusercontent.com/silylittlezipbomb/joyce-releases/main/icon.png"
+    },
+    {
+      "name": "didyshare",
+      "bundleIdentifier": "com.joyce.didyshare",
+      "developerName": "silylittlezipbomb",
+      "subtitle": "didyshare dev builds",
+      "localizedDescription": "Auto-built from GitHub Actions.",
+      "version": "1.0.1",
+      "versionDate": "2026-12-23T02:21:05Z",
+      "versionDescription": "Build #1",
+      "downloadURL": "https://github.com/silylittlezipbomb/joyce-releases/releases/download/didyshare-latest/didyshare-1.0.1.ipa",
+      "size": 196601,
+      "versions": [
+        {
+          "version": "1.0.1",
+          "buildVersion": "1",
+          "date": "2026-12-23T02:21:05Z",
+          "localizedDescription": "Build #1",
+          "downloadURL": "https://github.com/silylittlezipbomb/joyce-releases/releases/download/didyshare-latest/didyshare-1.0.1.ipa",
+          "size": 196601,
+          "minOSVersion": "17.0"
+        }
+      ]
     }
   ]
 }
