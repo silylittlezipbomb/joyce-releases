@@ -1,0 +1,45 @@
+name: GeoQuiz screenshots
+
+# Takes pictures of GeoQuiz's screens on the iPhone simulator. Publishes nothing to phones, but the pictures and
+# the log can be seen by anyone, because this repo is public. Keep this manual: never add a pull request trigger.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch of geoquiz-source to use
+        default: main
+        required: true
+      shots:
+        description: Screens to open, separated by commas. Empty for the whole list in shots.txt
+        required: false
+
+concurrency:
+  group: geoquiz-screenshots
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: silylittlezipbomb/geoquiz-source
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.SOURCE_REPO_TOKEN }}
+          persist-credentials: false
+      - name: Choose the screens
+        if: inputs.shots != ''
+        env:
+          SHOTS: ${{ inputs.shots }}
+        run: printf '%s\n' "$SHOTS" | tr ',' '\n' | sed 's/^ *//; s/ *$//' > .github/screenshots/shots.txt
+      - run: bash .github/screenshots/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: out
+          retention-days: 3
