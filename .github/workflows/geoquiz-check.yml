@@ -1,0 +1,182 @@
+name: Check GeoQuiz builds
+
+# Compiles a branch of the private geoquiz-source and keeps the app as an artifact. Publishes nothing to phones.
+# It only runs when someone who can write to this repo pushes to the geoquiz-check branch, and it lives only there.
+# Never add a pull request trigger.
+on:
+  push:
+    branches: [geoquiz-check]
+
+concurrency:
+  group: geoquiz-check
+  cancel-in-progress: true
+
+env:
+  APP_NAME: GeoQuiz
+  APP_SUBTITLE: Geography quiz game
+  BUNDLE_ID: com.joyce.geoquiz
+  RELEASE_TAG: geoquiz-latest
+  ICON_FILE: icon.png
+  PUBLIC_REPO: silylittlezipbomb/joyce-releases
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout private source
+        uses: actions/checkout@v4
+        with:
+          repository: silylittlezipbomb/geoquiz-source
+          ref: fix/playtest-bugs
+          token: ${{ secrets.SOURCE_REPO_TOKEN }}
+          persist-credentials: false
+
+      - name: Checkout public repo
+        uses: actions/checkout@v4
+        with:
+          path: public-repo
+          persist-credentials: false
+
+      - name: Prepare source
+        run: |
+          mkdir -p BuildApp
+          if [ -f source.zip ]; then
+            unzip -oq source.zip -d BuildApp/
+          elif [ -d src ]; then
+            cp -r src/* BuildApp/
+          fi
+
+      - name: Compile with swiftc
+        run: |
+          SWIFT_FILES=()
+          while IFS= read -r f; do
+            SWIFT_FILES+=("$f")
+          done < <(find BuildApp -name "*.swift" ! -path "*/__MACOSX/*" ! -name "._*" | sort)
+
+          if [ "${#SWIFT_FILES[@]}" -eq 0 ]; then
+            echo "ERROR: No Swift files found!"
+            exit 1
+          fi
+
+          SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
+          CORES=$(sysctl -n hw.ncpu)
+
+          swiftc -O -whole-module-optimization -num-threads "$CORES" -parse-as-library \
+            -target arm64-apple-ios17.0 \
+            -sdk "$SDK_PATH" \
+            -o "${APP_NAME}Binary" \
+            "${SWIFT_FILES[@]}" \
+            -framework Foundation -framework UIKit -framework SwiftUI 2> compile.txt || {
+              cat compile.txt
+              grep -E "error:" compile.txt | sort -u | head -9 | sed 's/^/::error::/'
+              exit 1
+            }
+
+      - name: Package IPA
+        run: |
+          BUILD_NUMBER=$(python3 - << 'PYEOF'
+          import json, os
+
+          path = "public-repo/source.json"
+          bundle_id = os.environ["BUNDLE_ID"]
+          last_build = 0
+
+          if os.path.exists(path):
+              with open(path, "r", encoding="utf-8") as f:
+                  data = json.load(f)
+              for app in data.get("apps", []):
+                  if app.get("bundleIdentifier") == bundle_id:
+                      versions = app.get("versions") or []
+                      if versions and str(versions[0].get("buildVersion", "")).isdigit():
+                          last_build = int(versions[0]["buildVersion"])
+                      else:
+                          ver = str(app.get("version", ""))
+                          parts = ver.split(".")
+                          if parts and parts[-1].isdigit():
+                              last_build = int(parts[-1])
+                      break
+
+          print(last_build + 1)
+          PYEOF
+          )
+          PATCH=$((BUILD_NUMBER - 30))
+          VERSION="1.3.${PATCH}"
+          IPA_FILE="${APP_NAME}-${VERSION}.ipa"
+
+          mkdir -p "Payload/${APP_NAME}.app"
+          cp "${APP_NAME}Binary" "Payload/${APP_NAME}.app/${APP_NAME}"
+
+          find BuildApp -type f \( -name "*.json" -o -name "*.txt" -o -name "*.geojson" -o -name "*.ttf" -o -name "*.otf" -o -name "flag_*.png" \) \
+            ! -path "*/__MACOSX/*" ! -name "._*" \
+            -exec cp {} "Payload/${APP_NAME}.app/" \;
+
+          FONTS_PLIST=""
+          FONT_FILES=$(find "Payload/${APP_NAME}.app" -maxdepth 1 -type f \( -name "*.ttf" -o -name "*.otf" \) -exec basename {} \; | sort)
+          if [ -n "$FONT_FILES" ]; then
+            FONT_ENTRIES=""
+            while IFS= read -r ff; do
+              [ -n "$ff" ] && FONT_ENTRIES="${FONT_ENTRIES}    <string>${ff}</string>\n"
+            done <<< "$FONT_FILES"
+            FONTS_PLIST="  <key>UIAppFonts</key>\n  <array>\n${FONT_ENTRIES}  </array>"
+          fi
+
+          ICON_PLIST=""
+          if [ -f "public-repo/${ICON_FILE}" ]; then
+            sips -s format png -z 120 120 "public-repo/${ICON_FILE}" --out "Payload/${APP_NAME}.app/AppIcon60x60@2x.png" >/dev/null
+            sips -s format png -z 180 180 "public-repo/${ICON_FILE}" --out "Payload/${APP_NAME}.app/AppIcon60x60@3x.png" >/dev/null
+            ICON_PLIST='  <key>CFBundleIcons</key>
+            <dict>
+              <key>CFBundlePrimaryIcon</key>
+              <dict>
+                <key>CFBundleIconFiles</key>
+                <array>
+                  <string>AppIcon60x60</string>
+                </array>
+              </dict>
+            </dict>'
+          fi
+
+          cat > "Payload/${APP_NAME}.app/Info.plist" << PLISTEOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleIdentifier</key>
+            <string>${BUNDLE_ID}</string>
+            <key>CFBundleName</key>
+            <string>${APP_NAME}</string>
+            <key>CFBundleExecutable</key>
+            <string>${APP_NAME}</string>
+            <key>CFBundleVersion</key>
+            <string>${BUILD_NUMBER}</string>
+            <key>CFBundleShortVersionString</key>
+            <string>${VERSION}</string>
+            <key>CFBundlePackageType</key>
+            <string>APPL</string>
+            <key>LSRequiresIPhoneOS</key>
+            <true/>
+            <key>UILaunchScreen</key>
+            <dict/>
+            <key>UISupportedInterfaceOrientations</key>
+            <array>
+              <string>UIInterfaceOrientationPortrait</string>
+            </array>
+          $(printf "%b" "${FONTS_PLIST}")
+          ${ICON_PLIST}
+          </dict>
+          </plist>
+          PLISTEOF
+
+          zip -1 -rq "$IPA_FILE" Payload
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "IPA_FILE=$IPA_FILE" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GeoQuiz-check
+          path: ${{ env.IPA_FILE }}
+          retention-days: 7
