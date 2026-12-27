@@ -99,8 +99,10 @@ jobs:
           print(last_build + 1)
           PYEOF
           )
-          PATCH=$((BUILD_NUMBER - 30))
-          VERSION="1.3.${PATCH}"
+          RAW_PATCH=$((BUILD_NUMBER - 30))
+          MINOR=$((3 + RAW_PATCH / 10))
+          PATCH=$((RAW_PATCH % 10))
+          VERSION="1.${MINOR}.${PATCH}"
           IPA_FILE="${APP_NAME}-${VERSION}.ipa"
 
           mkdir -p "Payload/${APP_NAME}.app"
