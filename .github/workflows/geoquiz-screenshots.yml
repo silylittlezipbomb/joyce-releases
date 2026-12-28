@@ -36,6 +36,20 @@ jobs:
         env:
           SHOTS: ${{ inputs.shots }}
         run: printf '%s\n' "$SHOTS" | tr ',' '\n' | sed 's/^ *//; s/ *$//' > .github/screenshots/shots.txt
+      # The same code gives the same app, so it's compiled once and reused for other screens. Only the compiled app is
+      # kept, never the source: this repo is public.
+      - name: Fingerprint the code
+        id: code
+        run: |
+          key=$({ git ls-files -s src .github/screenshots/build.sh .github/screenshots/ScreenshotApp.swift
+            xcodebuild -version; uname -m; } | shasum -a 256 | cut -d' ' -f1)
+          echo "key=geoquiz-shots-$key" >> "$GITHUB_OUTPUT"
+      - name: Look for an earlier build
+        id: earlier
+        uses: actions/cache/restore@v4
+        with:
+          path: Shots.app
+          key: ${{ steps.code.outputs.key }}
       - run: bash .github/screenshots/run.sh
       - uses: actions/upload-artifact@v4
         if: always()
@@ -43,3 +57,10 @@ jobs:
           name: screenshots
           path: out
           retention-days: 3
+      # Even if a screen failed. Branches from before build.sh always compile, so theirs aren't worth keeping.
+      - name: Keep the build
+        if: always() && steps.earlier.outputs.cache-hit != 'true' && hashFiles('.github/screenshots/build.sh') != '' && hashFiles('Shots.app/Shots') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: Shots.app
+          key: ${{ steps.code.outputs.key }}
